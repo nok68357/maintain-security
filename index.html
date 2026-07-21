@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width , initial-scale=1">
+    <title>My Project</title>
+    <!-- //jquery -->
+    <script src="https://code.jquery.com/jquery-3.6.4.js"></script>
+    <!-- // bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script> 
+    <!-- // api-longdo-map -->
+    <script src="https://api.longdo.com/map/?key=9ab17e3bf8ef10533f40cb6f260506a3"></script>
+    <!-- // font-awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+    <!-- // signature pad -->
+    <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.5/dist/signature_pad.umd.min.js"></script>
+    <!-- // html2canvas -->
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <!-- // SweetAlert -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+      @font-face {
+          font-family: 'Digital dream Fat';
+          src: url('https://semicon.github.io/fonts/DigitaldreamFat.woff2') format('woff2'),
+               url('https://semicon.github.io/fonts/DigitaldreamFat.woff') format('woff');
+          font-weight: normal;
+          font-style: normal;
+          font-display: swap;
+      }
+      @import url('https://fonts.googleapis.com/css2?family=K2D&family=Kanit&family=Sriracha&display=swap');
+
+      *{
+        margin: 0px;
+        padding: 0px;
+        box-sizing: border-box;
+        font-family: 'K2D', sans-serif;
+      }
+
+      body{
+        font-size: 1.05rem;
+        min-height:100vh;
+        width:100%;
+        display: grid;
+        place-items: center;
+        background-color: #92a8d1;
+        background: url("https://t3.ftcdn.net/jpg/04/39/30/38/360_F_439303870_3whr2Av27P8dqHmMD0cLxeM2Lj1M0qut.jpg") no-repeat center center fixed;
+        -webkit-background-size: cover;
+        -moz-background-size: cover;
+        -o-background-size: cover;
+        background-size: cover;
+      }
+
+      .site-logo {
+        content: url("https://lh5.googleusercontent.com/d/1stCFUFFKb2GhIk06R12PYsdFk41A1w2P");
+        display: inline-block; 
+        margin-top: 20px; 
+        width: auto;
+        height: 80px;
+      }
+
+      .msgBg {
+        background-color: transparent;	
+      }
+
+      .wrapper{
+        background: #ddffff;
+        width: 320px;
+        padding: 20px;
+        border: 1px solid #999;
+        border-radius: 10px;
+        box-shadow: 0px 15px 20px rgba(0,0,0,0.1);
+      }
+      .modal{
+         left: auto !important;
+         width:300px;
+      }
+      a:link {
+        text-decoration: none;
+      }
+      #dataTb th{
+        font-size: 1rem;
+        padding: 2px;
+      }
+      #dataTb td{
+        font-size: 0.90rem;
+        padding: 1px;
+      }
+
+      /** #### digital clock #### **/
+      .clock {
+        font-family: Digital dream Fat;
+        font-size: 24px;
+        color: cyan;
+        letter-spacing: 3px;
+        text-shadow: 1px 1px 2px teal, 0 0 25px green, 0 0 5px darkturquoise;
+        background: #444;
+        padding:5px 0px 5px 10px;
+        display: inline-block; 
+        border: 3px solid #ccc;
+        border-radius: 10px;
+        outline-style: solid;
+        outline-color: #999; 
+      }
+
+      /** #### numeric keypad #### **/
+      .btn_sq {
+        display : inline;
+        box-sizing : content-box;
+        width : 32px;
+        height : 32px;
+        margin : 3px;
+        padding : 10px;
+        border : 1px solid #888;
+        border-radius : 5px;
+        text-align : center;
+        font : normal normal bold 24px/normal Verdana,  Geneva,  sans-serif;
+        cursor : pointer;
+      }
+      .btn_sq:hover {
+        display : inline-block;
+        color : rgba(0, 0, 0, 1);
+        border : 1px solid #007cad;
+        background : rgba(58, 187, 234, 1);
+        box-shadow : 2px 2px 2px 0 rgba(0, 0, 0, 0.3);
+        transition : all 200ms cubic-bezier(0.42, 0, 0.58, 1);
+      }
+      .btn_sqx {
+        display : inline;
+        box-sizing : content-box;
+        width : 64px;
+        height : 30px;
+        margin : 3px;
+        padding : 10px;
+        border : 1px solid #888;
+        border-radius : 5px;
+        text-align : center;
+        font : normal normal bold 24px/normal Verdana,  Geneva,  sans-serif;
+        cursor : pointer;
+      }
+      #del{
+        background : rgba(205,50,50, 1);
+        color : rgba(255, 255, 255, 1);
+      }
+      #ok{
+        background : rgba(50,205,50, 1);	
+        color : rgba(255, 255, 255, 1);;
+      }
+      .text {
+        font-family: Digital dream Fat;
+        font-size: 1rem;
+        color: cyan;
+        letter-spacing: 1px;
+        text-shadow: 1px 1px 2px teal, 0 0 25px green, 0 0 5px darkturquoise;
+        background:  #3d4543;
+        padding:5px 0px 5px 5px;
+        display: inline-block; 
+        border: solid #ccc;
+        border-radius: 5px;
+        outline-style: solid;
+        outline-color: #999; 
+      }
+      .text:focus {
+        font-family: Digital dream Fat;
+        font-size: 1rem;
+        color: cyan;
+        letter-spacing: 1px;
+        text-shadow: 1px 1px 2px teal, 0 0 25px green, 0 0 5px darkturquoise;
+        background: #000;
+        padding:5px 0px 5px 5px;
+        display: inline-block; 
+        border: solid #ccc;
+        border-radius: 5px;
+        outline-style: solid;
+        outline-color: #999; 
+      }
+
+      /** #### signature-pad #### **/
+      .wrapper-signature-pad {
+        position: relative;
+        width: 275px;
+        height: 120px;
+        -moz-user-select: none;
+        -webkit-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+      }
+
+      .signature-pad{
+        position: absolute;
+        background-image: url('https://sv1.picz.in.th/images/2023/04/25/yTUc0W.png');
+        left: 0;
+        top: 0;
+        width: 100%;
+        height:100%;
+        background-size: cover;
+        background-position: center;
+      }
+
+      /** #### Loader #### **/
+      .overlay {
+          left: 0;
+          top: 0;
+          width: 100%;
+          height: 100%;
+          position: fixed;
+          background: #000;
+          z-index: 99999;
+          opacity: 0.85;
+      }
+      .overlay__inner {
+          left: 0;
+          top: 0;
+          width: 100%;
+          height: 100%;
+          position: absolute;
+      }
+      .overlay__content {
+          left: 50%;
+          position: absolute;
+          top: 50%;
+          transform: translate(-50%, -50%);
+      }
+      .loader {
+          width: 48px;
+          height: 48px;
+          display: inline-block;
+          position: relative;
+          border: 3px solid;
+          border-color:#0f0 #0000 #00FFFF #0000;
+          border-radius: 50%;
+          box-sizing: border-box;
+          animation: 1s rotate linear infinite;
+      }
+      .loader:before , .loader:after{
+          content: '';
+          top: 0;
+          left: 0;
+          position: absolute;
+          border: 10px solid transparent;
+          border-bottom-color:#00FFFF;
+          transform: translate(-10px, 19px) rotate(-35deg);
+      }
+      .loader:after {
+          border-color: #0f0 #0000 #0000 #0000 ;
+          transform: translate(32px, 3px) rotate(-35deg);
+      }
+      @keyframes rotate {
+          100%{transform: rotate(360deg)}
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <!--  #### Loader Body ####  -->
+    <div id="loader">
+      <div class="overlay">
+        <div class="overlay__inner">
+            <div class="overlay__content"><span class="loader"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!--  #### Print Body (Modal & UI) ####  -->
+    <div class="modal fade" id="printModal" tabindex="-1" aria-labelledby="printModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">เลือกวันที่</h5>
+            <button type="button" class="btn-close" id="btnClose" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div id="searchdata">
+              <div class="row m-2">
+                <div class="form-group col">
+                  <input type="date" class="form-control my-auto" id="dateSelected" onchange="searchdata(this.value)">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div id="datatable" class="bg-light" style="width:100%; display:none; min-height:100vh;">
+      <div id="print">
+        <div class="btn-group btn-group-sm mt-3 px-4" role="group">
+          <button type="button" class="btn btn-success" id="btn-print"><i class="fa fa-print" aria-hidden="true"></i> Print</button>
+          <button type="button" class="btn btn-danger" id="btn-home"><i class="fa-solid fa-xmark"></i> Cancel</button>
+        </div>
+      </div>
+      <div id="printHtml" style="margin:20px;">
+        <div class="mt-3 p-1 text-center">ลงเวลาการปฏิบัติราชการ</div>
+        <div class="p-1 text-center">โรงเรียนรักษ์วิทยา</div>
+        <div class="mb-3 p-1 text-center"><span id="dateNow"></span></div>
+        <table class="table table-light table-striped table-bordered table-sm text-center" id="dataTb"></table>
+      </div>
+    </div>
+
+    <!--  #### Time Tracker Body ####  -->
+    <div id="content" class="wrapper text-center" style="max-width:350px">
+      <div class="site-logo text-center"></div>
+      <h2>Time Tracker</h2>
+      <span id="MyClockDisplay" class="clock my-3"></span>
+        
+      <!-- ****** home page section **** -->
+      <div id="homeMap">
+          <!-- current location map -->
+          <div id="map" style="border: thick double #32a1ce; height:200px; margin-bottom:10px;"></div>
+          <!-- main menu -->
+          <div class="btn-group" role="group" aria-label="Basic outlined example">
+            <button id="sign" type="button" class="btn btn-outline-primary">
+              <i class="fa-solid fa-user-pen"></i> ลงชื่อ
+            </button> 
+            <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#printModal">
+              <i class="fa-regular fa-file-lines"></i> รายงาน
+            </button>
+          </div> 
+      </div>
+
+      <!-- ****** signature section **** -->
+      <div id="form" style="display:none">
+        <form id="myForm">
+          <div class="row m-2">
+            <div class="form-group col">
+              <span id="labelEmployee">เลขประชาชน 4 ตัวสุดท้าย</span>
+              <input type="text" class="form-control my-auto" id="employee" readonly>
+            </div>
+            <input type="hidden" class="form-control my-auto" id="img_Sign">
+          </div>
+        </form>
+
+        <div id="signature">  
+          <span class="mt-2">ลงลายมือชื่อ</span>
+          <div class="wrapper-signature-pad image-bg">
+            <canvas id="signature-pad" class="signature-pad" width=400 height=200 ></canvas>
+          </div>
+          <div class="mt-2">
+            <button type="button" class="btn btn-success mx-1" id="next"><i class="fa-solid fa-arrow-turn-down fa-rotate-90"></i>&nbsp; OK</button>
+            <button type="button" class="btn btn-danger mx-1" id="clear"><i class="fa-solid fa-eraser"></i> Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ****** Camera section **** -->
+      <div class="container" id="camera" style="display:none">
+        <div class="row">
+          <video autoplay id="video" width="100%"></video>  
+        </div>
+        <!-- Camera control buttons -->
+        <div class="row mt-2">
+          <div class="text-center">
+            <button class="btn btn-success" id="btnPlay" style="display:none"><i class="fas fa-play"></i></button>
+            <button class="btn btn-success" id="btnPause"><i class="fas fa-pause"></i></button>
+            <button class="btn btn-success" id="btnScreenshot" style="display:none"><i class="fas fa-camera"></i></button>
+            <button class="btn btn-light" id="btnChangeCamera">
+              <i class="fas fa-sync-alt"></i> <span>Switch camera</span>
+            </button>
+          </div>
+          <div id="screenshots" style="display:none"></div>
+        </div>
+
+        <!-- Time Tracker Button -->
+        <div class="row mt-3">   
+          <div class="form-group col">
+            <input type="button" value="Clock In" id="clockin" class="btn btn-primary" onclick="ClockIn()" />
+            <input type="button" value="Clock Out" id="clockout" class="btn btn-warning" onclick="ClockOut()" />
+          </div>
+        </div>
+      </div>
+
+      <canvas id="canvas" style="display:none"></canvas>
+
+      <!-- #### footer #### -->
+      <div class="row mt-4">
+        <hr>
+          <div class="col">
+              <div class="alert" id="message" style="font-size:0.9rem"></div>
+              <span style="font-size:0.65rem;">
+                  This work is licensed under a 
+                <a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/">
+                  Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License
+                </a>.
+              </span><br />
+                <a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/">
+                  <img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png" />
+                </a>
+          </div>
+      </div>
+    </div>
+
+    <!-- #### Keypad Modal #### -->
+    <div class="modal fade" id="myModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+      <div class="modal-dialog modal-sm modal-dialog-centered modal-fullscreen-sm">
+        <div class="modal-content" style="background: #ddffff;">
+          <div class="modal-header">
+            <h5>เลขประชาชน 4 ตัวสุดท้าย</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body text-center">
+            <form onsubmit="getUser(event)">
+              <input type="text" class="form-control text mb-3" value="" id="userID" readonly/>
+            </form>
+              <input type="button" class="btn_sq" value="7" id="w7"/>
+              <input type="button" class="btn_sq" value="8" id="w8"/>
+              <input type="button" class="btn_sq" value="9" id="w9"/><br>
+              <input type="button" class="btn_sq" value="4" id="w4"/>
+              <input type="button" class="btn_sq" value="5" id="w5"/>
+              <input type="button" class="btn_sq" value="6" id="w6"/><br>
+              <input type="button" class="btn_sq" value="1" id="w1"/>
+              <input type="button" class="btn_sq" value="2" id="w2"/>
+              <input type="button" class="btn_sq" value="3" id="w3"/><br>
+              <input type="button" class="btn_sq" value="*" id="wx"/>
+              <input type="button" class="btn_sq" value="0" id="w0"/>
+              <input type="button" class="btn_sq" value="#" id="wy"/>
+              <button type="button" class="btn_sqx" id="ok" onclick="getUser(event)"><i class="fa-solid fa-arrow-turn-down fa-rotate-90"></i></button>
+              <button type="button" class="btn_sqx" id="del"><i class="fa-solid fa-delete-left"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ==========================================
+      // URL ของเว็บแอปที่ได้จากการ Deploy code.gs
+      // ==========================================
+      const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxXwlp3FJDbIGpT-xpH09YwSyx5FR6wj1cQHdegnqHWUw9EOX3ywC8qb9XS5BWIePhT/exec"; 
+      // ------------------------------------------
+
+      /** 
+       * ฟังก์ชันสำหรับคุยกับ Backend (code.gs) ด้วย Fetch API แทน google.script.run
+       */
+      async function serverCall(action, payload = {}) {
+        payload.action = action;
+        try {
+          const response = await fetch(WEB_APP_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload),
+            redirect: 'follow'
+          });
+          const result = await response.json();
+          if(!result.success) throw new Error(result.error || "เกิดข้อผิดพลาด");
+          return result.data;
+        } catch (error) {
+          console.error("Server Call Error:", error);
+          endloader();
+          popupMsg('error', '<h3>ขออภัย !</h3><h5 class="text-danger">ไม่สามารถเชื่อมต่อฐานข้อมูลได้</h5>');
+          throw error;
+        }
+      }
+
+      const owner = "<img src='https://lh5.googleusercontent.com/d/1D4I_DAgqQUu7iA0aSFFFDIKaUfaykH5l' width='20' height='20' alt='cc'> Copyleft"
+
+      $(document).ready(async function() {
+          document.getElementById('message').innerHTML = owner;
+          document.getElementById('message').className = 'msgBg';
+          document.getElementById('loader').style.display = "none";
+          const location = await getlocation();
+          init(location);
+      });
+
+      function getPosition() {
+        return new Promise((res, rej) => {
+          navigator.geolocation.getCurrentPosition(res, rej)
+        });
+      }
+          
+      async function getlocation() {
+        try {
+          const data = await getPosition();
+          return [data.coords.latitude, data.coords.longitude];
+        } catch (e) {
+          console.error(e);
+          return [13.736717, 100.523186]; // Default location ถ้าหาไม่เจอ
+        }
+      }
+      
+      function snapshot() {
+        const screenshotsContainer = document.querySelector("#screenshots");
+        const img = document.createElement("img");
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        canvas.getContext("2d").drawImage(video, 0, 0);
+        img.src = canvas.toDataURL("image/png");
+        screenshotsContainer.prepend(img);
+        
+        const imageData = canvas.toDataURL("image/png");
+        const fileName = (`capture-${new Date().getTime()}`);
+        return [imageData, fileName];
+      }
+
+      function getOption(e) {
+        if(e !== null){
+          document.getElementById('employee').value = e[1];
+          document.getElementById('homeMap').style.display = "none";
+          document.getElementById('labelEmployee').innerText = "ชื่อพนักงาน";
+          document.getElementById('form').style.display = "block";
+          $("#signature").show();
+          window.onresize = resizeCanvas;
+          resizeCanvas();
+        } else {
+          const msg = "<h3>ขออภัย !</h3><h5 class='text-danger'>ไม่พบข้อมูลพนักงาน</h5>";
+          popupMsg('error', msg);
+          clearForm();
+        }
+        endloader();
+      }
+
+      function clearForm(){
+        setTimeout(function(){
+          document.getElementById('form').style.display = "none";
+          document.getElementById('homeMap').style.display = "block";
+          $('#camera').hide();
+          document.getElementById('message').innerHTML = owner;
+          document.getElementById("myForm").reset();
+          document.getElementById("userID").value = "";
+          document.getElementById('labelEmployee').innerText = "รหัสประจำตัวพนักงาน";
+          signaturePad.clear();
+          $("#signature").hide();
+        }, 3000);
+      }
+
+      function showTime() {
+        const date = new Date();
+        let h = date.getHours(); 
+        let m = date.getMinutes(); 
+        let s = date.getSeconds(); 
+
+        h = h < 10 ? "0" + h : h;
+        m = m < 10 ? "0" + m : m;
+        s = s < 10 ? "0" + s : s;
+
+        const time = h + ":" + m + ":" + s + " .";
+        document.getElementById("MyClockDisplay").innerHTML = time;
+        setTimeout(showTime, 1000);
+      }
+      showTime();
+
+      function init(location) {
+        const marker = new longdo.Marker({ lon: location[1], lat: location[0] });
+        const map = new longdo.Map({
+          placeholder: document.getElementById('map'),
+          lastView: false,
+          zoom: 16       
+        });
+        map.location({ lon: location[1], lat: location[0] }, true);
+        map.Overlays.add(marker);
+        map.Overlays.bounce(marker);
+        map.Ui.DPad.visible(false);
+        map.Ui.Zoombar.visible(false);
+        map.Ui.Geolocation.visible(false);
+        map.Ui.Toolbar.visible(false);
+        map.Ui.LayerSelector.visible(false);
+        map.Ui.Fullscreen.visible(false);
+        map.Ui.Crosshair.visible(true);
+        map.Ui.Scale.visible(false);
+        map.Ui.Mouse.enable(false);
+        map.Ui.Keyboard.enable(false);
+      }
+
+      async function ClockIn(){
+        const gps = await getlocation();
+        const img_employee = snapshot();
+        const employee = document.getElementById("employee").value;
+        const img_Sign = document.getElementById("img_Sign").value;
+        $("#btnPause").click();
+
+        if(employee != ''){
+          startloader();
+          try {
+            const ar = await serverCall('clockIn', { employee: employee, gps: gps, snapshot: img_employee, img_Sign: img_Sign });
+            clearForm();
+            if(ar[0] == 'SUCCESS'){     
+              popupMsg('success', '<h3>' + ar[2] + '</h3>บันทึกเวลามา ' + ar[1]);
+            } else { 
+              popupMsg('error', '<h3>' + ar[2] + '</h3><span class="text-danger">'  + ar[0] +'</span>');
+            }
+          } catch(e) {}
+        } 
+      }
+
+      async function ClockOut(){
+        const gps = await getlocation();
+        const img_employee = snapshot();
+        const employee = document.getElementById("employee").value;
+        const img_Sign = document.getElementById("img_Sign").value;
+        $("#btnPause").click();
+
+        if(employee != ''){
+          startloader();
+          try {
+            const ar = await serverCall('clockOut', { employee: employee, gps: gps, snapshot: img_employee, img_Sign: img_Sign });
+            clearForm();
+            if(ar[0] == 'SUCCESS'){ 
+              popupMsg('success', '<h3>' + ar[2] + '</h3>บันทึกเวลากลับ ' + ar[1]);
+            } else {
+              popupMsg('error', '<h3>' + ar[2] + '</h3><span class="text-danger">'  + ar[0] +'</span>');
+            }
+          } catch (e) {}
+        }
+      }
+
+      function popupMsg(icon, msg) {
+        endloader();
+        Swal.fire({
+          position: 'center',
+          icon: icon,
+          html: msg,
+          showConfirmButton: false,
+          timer: 3000
+        });
+      }
+
+      function startloader(){ document.getElementById('loader').style.display = ""; }
+      function endloader(){ document.getElementById('loader').style.display = "none"; }
+
+      // ================= KEYPAD LOGIC =================
+      const container = document.getElementById("myModal");
+      const modal = new bootstrap.Modal(container);
+      let inputValue = document.getElementById("userID");
+      
+      document.getElementById("sign").addEventListener("click", function () {
+          inputValue.value = "";
+          modal.show();
+      });
+
+      const btn = document.getElementsByClassName('btn_sq');
+      for (let i = 0; i < btn.length; i++){
+          btn[i].addEventListener('click', function(){
+            if(inputValue.value.length < 13) {
+              inputValue.value = inputValue.value + this.value;
+            }
+          });
+      }
+
+      document.getElementById("del").addEventListener("click", function () {
+         inputValue.value = inputValue.value.slice(0, -1);
+      });
+
+      async function getUser(event) {
+         if(event) event.preventDefault();
+         startloader();
+         const id = inputValue.value;
+         modal.hide();
+         try {
+            const data = await serverCall('getEmployees', { id: id });
+            getOption(data);
+         } catch (e) {}
+      }
+      
+      addEventListener("keydown", (event) => {
+        if (event.keyCode === 13 && container.classList.contains('show')) {
+            getUser(event);
+        }
+      });
+
+      // ================= SIGNATURE LOGIC =================
+      const signatureCanvas = document.getElementById('signature-pad');
+      const signaturePad = new SignaturePad(signatureCanvas, {
+        backgroundColor: 'rgba(255, 255, 255, 0)',
+        penColor: 'rgb(0, 0, 0)',
+      });
+      
+      function resizeCanvas() {
+          var ratio =  Math.max(window.devicePixelRatio || 1, 1);
+          signatureCanvas.width = signatureCanvas.offsetWidth * ratio;
+          signatureCanvas.height = signatureCanvas.offsetHeight * ratio;
+          signatureCanvas.getContext("2d").scale(ratio, ratio);
+      }
+      
+      document.getElementById('next').addEventListener('click', async function (event) {
+        if (signaturePad.isEmpty()) {
+          return alert("โปรดระบุลายเซ็นก่อน");
+        }
+        startloader();
+        const signImg = signaturePad.toDataURL('image/png');
+        try {
+          const output = await serverCall('uploadSignature', { signImg: signImg });
+          endloader();
+          document.getElementById('img_Sign').value = output;
+          document.getElementById('camera').style.display = "block";
+          $("#signature").hide();
+          document.getElementById('btnPlay').click();
+        } catch (e) {}
+      });
+      
+      document.getElementById('clear').addEventListener('click', function (event) {
+        signaturePad.clear();
+      });
+
+      // ================= CAMERA LOGIC =================
+      (function () {
+        if (!("mediaDevices" in navigator) || !("getUserMedia" in navigator.mediaDevices)) {
+          alert("Camera API is not available in your browser");
+          return;
+        }
+        
+        const video = document.querySelector("#video");
+        const btnPlay = document.querySelector("#btnPlay");
+        const btnPause = document.querySelector("#btnPause");
+        const btnChangeCamera = document.querySelector("#btnChangeCamera");
+        
+        const constraints = {
+          video: { width: { min: 320, ideal: 320, max: 480 }, height: { min: 320, ideal: 320, max: 480 } }
+        };
+
+        let useFrontCamera = true;
+        let videoStream;
+
+        btnPlay.addEventListener("click", function () {
+          video.play();
+          $('#btnPlay').hide();
+          $('#btnPause').show();
+        });
+
+        btnPause.addEventListener("click", function () {
+          video.pause();
+          $('#btnPlay').show();
+          $('#btnPause').hide();
+        });
+
+        btnChangeCamera.addEventListener("click", function () {
+          useFrontCamera = !useFrontCamera;
+          initializeCamera();
+        });
+
+        function stopVideoStream() {
+          if (videoStream) {
+            videoStream.getTracks().forEach((track) => track.stop());
+          }
+        }
+
+        async function initializeCamera() {
+          stopVideoStream();
+          constraints.video.facingMode = useFrontCamera ? "user" : "environment";
+          if (video.paused || video.ended) {
+              $('#btnPlay').show();
+              $('#btnPause').hide();
+          }
+          try {
+            videoStream = await navigator.mediaDevices.getUserMedia(constraints);
+            video.srcObject = videoStream;
+          } catch (err) {
+            console.error("Camera Error:", err);
+          }
+        }
+        initializeCamera();
+      })();
+
+      // ================= REPORT LOGIC =================
+      let datePrint = "";
+      async function searchdata(e) {
+        startloader();
+        const day = new Date(e).getDay();
+        const fulldate = e.split("-");
+        const date = fulldate[2]+"/"+fulldate[1]+"/"+fulldate[0];
+
+        const thaiDay = ["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"];
+        const thaiMonth = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
+        const thaiYear = Number(fulldate[0]) + 543;
+        const thaiDate = "วัน" + thaiDay[day] + "ที่ " + thaiNumber(fulldate[2]) + " เดือน " + thaiMonth[Number(fulldate[1])-1] + " พ.ศ. " + thaiNumber(thaiYear);
+        
+        datePrint = thaiDate;
+        document.querySelector("#dateNow").innerHTML = thaiDate;
+        
+        try {
+          const data = await serverCall('getData', { date: date });
+          endloader();
+          document.querySelector("#btnClose").click();
+          document.querySelector("#dateSelected").value = "";
+          document.querySelector("#datatable").style.display = "block";
+          document.querySelector("#content").style.display = "none";
+          document.querySelector("#btn-print").style.display = "block";
+          
+          let result = `<table width="100%">
+                            <thead>
+                              <tr>
+                                <th scope="col">ที่</th>
+                                <th scope="col" width="30%">ชื่อ-ชื่อสกุล</th>
+                                <th scope="col">เวลามา</th>
+                                <th scope="col">ลายมือชื่อ</th>
+                                <th scope="col">เวลากลับ</th>
+                                <th scope="col">ลายมือชื่อ</th>
+                                <th scope="col">หมายเหตุ</th>
+                              </tr>
+                            </thead>
+                            <tbody>`;
+              data.forEach((r,i) =>{
+                const tagimg1 = r[8] !== "" ? '<img src="'+r[8]+'" height="28">' : "";
+                const tagimg2 = r[11] !== "" ? '<img src="'+r[11]+'" height="28">' : "";
+              result +=       `<tr>
+                                <td>${thaiNumber(i+1)}</td>
+                                <td class="text-start">${r[0]}</td>
+                                <td>${r[1] !== "" ? thaiNumber(r[1].split("-")[1]) : ""}</td>
+                                <td>${tagimg1}</td>
+                                <td>${r[2] !== "" ? thaiNumber(r[2].split("-")[1]) : ""}</td>
+                                <td>${tagimg2}</td>
+                                <td></td>
+                              </tr>`;
+              });
+              result +=     `</tbody></table>`;
+          document.querySelector("#dataTb").innerHTML = result; 
+        } catch(e) { }
+      }
+
+      function thaiNumber(numb){
+        const numbThai = {"1":"๑", "2":"๒", "3":"๓", "4" : "๔", "5" : "๕", "6" : "๖", "7" : "๗", "8" : "๘", "9" : "๙", "0" : "๐"};
+        let str = numb.toString();
+        for (let val in numbThai) {
+          str = str.split(val).join(numbThai[val]);
+        }
+        return str;
+      }
+      
+      document.querySelector("#btn-print").addEventListener("click", function () {
+        document.querySelector("#print").style.display = "none";
+        htmlCanvas();
+        window.print();
+        document.querySelector("#datatable").style.display = "none";
+        document.querySelector("#content").style.display = "block";
+        document.querySelector("#print").style.display = "block";
+      });
+      
+      document.querySelector("#btn-home").addEventListener("click", function () {
+        document.querySelector("#datatable").style.display = "none";
+        document.querySelector("#content").style.display = "block";
+      });
+
+      function htmlCanvas() {
+        html2canvas(document.getElementById("datatable"), { allowTaint: true, useCORS: true }).then(function (canvas) {
+            const imgFile = canvas.toDataURL("image/png");
+            serverCall('sendReportNotify', { imgFile: imgFile, datePrint: datePrint });
+        });
+      }
+
+    </script>
+  </body>
+</html>
